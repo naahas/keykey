@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour Toi...</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --rose-deep: #8B2252; --rose-mid: #C4577A; --rose-soft: #E8A0B4; --rose-blush: #F5D5DE;
+    --cream: #FFF8F0; --cream-warm: #FDF3E7;
+    --sage: #8FA68B; --sage-light: #B5CCAF;
+    --gold: #C9A96E; --gold-light: #E5D4A8;
+    --violet: #9B6FC0; --violet-light: #C9A6E8; --violet-glow: rgba(155,111,192,0.25); --violet-soft: #E8D5F5;
+    --text-dark: #3D2B2B; --text-mid: #6B4F4F; --text-light: #9E8585;
+  }
+  body { font-family: 'Cormorant Garamond', serif; background: var(--cream); color: var(--text-dark); min-height: 100vh; overflow-x: hidden; position: relative; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239B6FC0' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); pointer-events: none; z-index: 0; }
+  .botanical { position: fixed; opacity: 0.08; pointer-events: none; z-index: 0; }
+  .botanical-1 { top: 5%; left: 3%; transform: rotate(-15deg); }
+  .botanical-2 { top: 15%; right: 5%; transform: rotate(20deg) scaleX(-1); }
+  .botanical-3 { bottom: 10%; left: 8%; transform: rotate(10deg); }
+  .botanical-4 { bottom: 5%; right: 3%; transform: rotate(-25deg) scaleX(-1); }
+
+  .falling-item { position: fixed; opacity: 0; pointer-events: none; z-index: 1; animation: itemFall linear infinite; font-size: 18px; line-height: 1; }
+  .falling-petal { width: 12px; height: 16px; border-radius: 50% 0 50% 50%; animation: itemFall linear infinite; }
+  @keyframes itemFall { 0% { opacity: 0; transform: translateY(-20px) rotate(0deg) translateX(0); } 10% { opacity: 0.7; } 90% { opacity: 0.5; } 100% { opacity: 0; transform: translateY(100vh) rotate(360deg) translateX(80px); } }
+
+  .container { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 2rem; }
+  .frame { position: relative; background: rgba(255,255,255,0.75); backdrop-filter: blur(12px); border: 2px solid var(--violet-light); border-radius: 24px; padding: 3.5rem 3rem; max-width: 560px; width: 100%; text-align: center; box-shadow: 0 0 0 1px rgba(155,111,192,0.1), 0 0 30px var(--violet-glow), 0 0 60px rgba(155,111,192,0.1), 0 4px 40px rgba(139,34,82,0.06), inset 0 1px 0 rgba(255,255,255,0.9); animation: borderGlow 4s ease-in-out infinite; }
+  @keyframes borderGlow { 0%, 100% { box-shadow: 0 0 0 1px rgba(155,111,192,0.1), 0 0 30px var(--violet-glow), 0 0 60px rgba(155,111,192,0.08), 0 4px 40px rgba(139,34,82,0.06), inset 0 1px 0 rgba(255,255,255,0.9); } 50% { box-shadow: 0 0 0 1px rgba(155,111,192,0.25), 0 0 45px rgba(155,111,192,0.35), 0 0 90px rgba(155,111,192,0.15), 0 4px 40px rgba(139,34,82,0.06), inset 0 1px 0 rgba(255,255,255,0.9); } }
+  .frame::before { content: ''; position: absolute; inset: 8px; border: 1px solid var(--violet-light); border-radius: 18px; opacity: 0.4; pointer-events: none; }
+  .frame::after { content: ''; position: absolute; inset: 14px; border: 1px dashed var(--violet-soft); border-radius: 14px; opacity: 0.3; pointer-events: none; }
+  .corner-ornament { position: absolute; width: 40px; height: 40px; opacity: 0.4; }
+  .corner-ornament.tl { top: 20px; left: 20px; }
+  .corner-ornament.tr { top: 20px; right: 20px; transform: scaleX(-1); }
+  .corner-ornament.bl { bottom: 20px; left: 20px; transform: scaleY(-1); }
+  .corner-ornament.br { bottom: 20px; right: 20px; transform: scale(-1); }
+  .screen { display: none; }
+  .screen.active { display: flex; flex-direction: column; align-items: center; animation: fadeIn 0.8s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .main-heart { margin-bottom: 1.5rem; animation: heartPulse 2s ease-in-out infinite; }
+  .main-heart svg { width: 64px; height: 64px; filter: drop-shadow(0 4px 12px rgba(155,111,192,0.3)); }
+  @keyframes heartPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+  .question-text { font-family: 'Playfair Display', serif; font-size: 1.85rem; font-weight: 700; color: var(--text-dark); line-height: 1.4; margin-bottom: 0.6rem; }
+  .question-sub { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--violet); margin-bottom: 2.2rem; opacity: 0.9; font-weight: 600; letter-spacing: 0.02em; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .demon-smiley { display: inline-flex; font-size: 1.3rem; animation: devilBounce 2s ease-in-out infinite; }
+  @keyframes devilBounce { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg) scale(1.1); } }
+  .buttons-area { display: flex; gap: 1.5rem; align-items: center; justify-content: center; position: relative; min-height: 120px; width: 100%; }
+  .btn-oui-wrapper { flex-shrink: 0; z-index: 5; }
+  .btn { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.85rem 2.4rem; border-radius: 50px; border: none; cursor: pointer; transition: all 0.35s cubic-bezier(0.4,0,0.2,1); position: relative; white-space: nowrap; }
+  .btn-oui { background: linear-gradient(135deg, var(--violet), var(--rose-mid)); color: #fff; box-shadow: 0 4px 20px rgba(155,111,192,0.3); }
+  .btn-oui:hover { transform: scale(1.06); box-shadow: 0 6px 28px rgba(155,111,192,0.4); }
+  .btn-oui:active { transform: scale(0.97); }
+  .btn-oui .btn-heart { display: inline-block; margin-right: 6px; vertical-align: middle; }
+  .btn-oui .btn-heart svg { width: 16px; height: 16px; fill: #fff; vertical-align: middle; position: relative; top: -1px; }
+  .btn-non { background: white; color: var(--text-dark); border: 2px solid var(--violet-light); box-shadow: 0 2px 12px rgba(155,111,192,0.15); user-select: none; transition: all 0.12s ease-out; font-weight: 600; font-size: 1.1rem; padding: 0.85rem 2rem; }
+  .loading-screen { padding: 1rem 0; }
+  .heart-loader { position: relative; width: 80px; height: 80px; margin: 0 auto 2rem; }
+  .heart-loader svg { width: 80px; height: 80px; position: absolute; top: 0; left: 0; }
+  .heart-loader .heart-fill { fill: var(--violet); transform-origin: center center; transform-box: fill-box; animation: heartLoad 1.5s ease-in-out infinite; }
+  @keyframes heartLoad { 0%, 100% { opacity: 0.3; transform-origin: center center; transform: scale(0.9); } 50% { opacity: 1; transform-origin: center center; transform: scale(1.05); } }
+  .heart-ring { position: absolute; inset: -12px; border: 2px solid var(--violet-soft); border-top-color: var(--violet); border-radius: 50%; animation: spin 1.2s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--text-mid); margin-bottom: 0.6rem; }
+  .loading-dots::after { content: ''; animation: dots 1.5s steps(4, end) infinite; }
+  @keyframes dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
+  .loading-sub { font-size: 0.95rem; color: var(--text-light); font-style: italic; }
+  .progress-bar { width: 200px; height: 4px; background: var(--violet-soft); border-radius: 4px; margin: 1.5rem auto 0; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--violet-light), var(--violet)); border-radius: 4px; width: 0%; transition: width 0.3s ease; }
+  .quiz-screen { width: 100%; }
+  .quiz-question { animation: slideIn 0.5s ease; }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+  .quiz-q-text { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 600; color: var(--text-dark); margin-bottom: 1.8rem; line-height: 1.5; }
+  .quiz-q-text .baby-key { font-family: 'Great Vibes', cursive; color: var(--violet); font-size: 1.6rem; }
+  .quiz-choices { display: flex; flex-direction: column; gap: 0.75rem; width: 100%; }
+  .quiz-choice { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; padding: 1rem 1.4rem; background: rgba(255,255,255,0.6); border: 1.5px solid var(--violet-soft); border-radius: 14px; cursor: pointer; transition: all 0.3s ease; text-align: left; display: flex; align-items: center; gap: 12px; color: var(--text-mid); }
+  .quiz-choice:hover { background: rgba(155,111,192,0.08); border-color: var(--violet-light); transform: translateX(4px); }
+  .quiz-choice.selected { background: linear-gradient(135deg, rgba(155,111,192,0.1), rgba(196,87,122,0.08)); border-color: var(--violet); color: var(--text-dark); font-weight: 600; }
+  .quiz-choice .choice-icon { width: 22px; height: 22px; flex-shrink: 0; border: 1.5px solid var(--violet-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; }
+  .quiz-choice.selected .choice-icon { background: var(--violet); border-color: var(--violet); }
+  .quiz-choice.selected .choice-icon svg { opacity: 1; }
+  .quiz-choice .choice-icon svg { width: 12px; height: 12px; fill: #fff; opacity: 0; transition: opacity 0.3s ease; }
+  .result-screen { padding: 0.5rem 0; }
+  .result-hearts { display: flex; gap: 6px; justify-content: center; margin-bottom: 1.5rem; }
+  .result-hearts svg { width: 28px; height: 28px; fill: var(--violet); animation: resultPop 0.5s ease backwards; }
+  .result-hearts svg:nth-child(2) { animation-delay: 0.15s; }
+  .result-hearts svg:nth-child(3) { animation-delay: 0.3s; }
+  .result-hearts svg:nth-child(4) { animation-delay: 0.45s; }
+  .result-hearts svg:nth-child(5) { animation-delay: 0.6s; }
+  @keyframes resultPop { from { opacity: 0; transform: scale(0) rotate(-20deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+  .result-text { font-size: 1.15rem; line-height: 1.9; color: var(--text-mid); margin-bottom: 0.5rem; animation: fadeIn 1s ease 0.5s backwards; }
+  .result-highlight { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--text-dark); margin-top: 1.2rem; padding: 1.2rem 1.5rem; background: linear-gradient(135deg, rgba(155,111,192,0.06), rgba(196,87,122,0.06)); border: 1px solid var(--violet-soft); border-radius: 16px; line-height: 1.7; animation: highlightReveal 1s ease 1s backwards; }
+  @keyframes highlightReveal { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+  .result-highlight .beymood { font-family: 'Great Vibes', cursive; font-size: 1.6rem; color: var(--violet); }
+  .result-highlight .paris { font-family: 'Great Vibes', cursive; font-size: 1.5rem; color: var(--rose-mid); }
+  .sparkles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: 24px; }
+  .sparkle { position: absolute; width: 4px; height: 4px; background: var(--gold); border-radius: 50%; animation: sparkle 2s ease-in-out infinite; }
+  @keyframes sparkle { 0%, 100% { opacity: 0; transform: scale(0); } 50% { opacity: 0.8; transform: scale(1); } }
+  @media (max-width: 600px) { .frame { padding: 2.5rem 1.5rem; margin: 1rem; } .question-text { font-size: 1.5rem; } .buttons-area { gap: 1rem; } .btn { padding: 0.75rem 1.8rem; font-size: 1rem; } .btn-non { padding: 0.75rem 1.5rem; font-size: 1rem; } .quiz-q-text { font-size: 1.2rem; } .result-highlight { font-size: 1.15rem; padding: 1rem 1.2rem; } }
+</style>
+</head>
+<body>
+<svg class="botanical botanical-1" width="120" height="180" viewBox="0 0 120 180"><path d="M60 180 C60 180 20 120 30 80 C35 60 50 50 60 30 C70 50 85 60 90 80 C100 120 60 180 60 180Z" fill="#8FA68B"/><path d="M60 160 C60 160 40 110 45 80 C48 65 55 58 60 45 C65 58 72 65 75 80 C80 110 60 160 60 160Z" fill="#B5CCAF"/></svg>
+<svg class="botanical botanical-2" width="100" height="150" viewBox="0 0 100 150"><path d="M50 150 C50 150 15 100 25 65 C30 48 42 40 50 25 C58 40 70 48 75 65 C85 100 50 150 50 150Z" fill="#8FA68B"/></svg>
+<svg class="botanical botanical-3" width="90" height="130" viewBox="0 0 90 130"><path d="M45 130 C45 130 10 85 20 55 C25 40 38 33 45 20 C52 33 65 40 70 55 C80 85 45 130 45 130Z" fill="#B5CCAF"/></svg>
+<svg class="botanical botanical-4" width="100" height="160" viewBox="0 0 100 160"><path d="M50 160 C50 160 15 105 25 70 C30 52 43 44 50 28 C57 44 70 52 75 70 C85 105 50 160 50 160Z" fill="#8FA68B"/></svg>
+<div id="falling-container"></div>
+<div class="container">
+  <div class="frame" id="mainFrame">
+    <svg class="corner-ornament tl" viewBox="0 0 40 40"><path d="M0 40 Q0 0 40 0" fill="none" stroke="#9B6FC0" stroke-width="1"/><path d="M5 35 Q5 5 35 5" fill="none" stroke="#9B6FC0" stroke-width="0.5" opacity="0.5"/><circle cx="3" cy="37" r="2" fill="#9B6FC0" opacity="0.4"/></svg>
+    <svg class="corner-ornament tr" viewBox="0 0 40 40"><path d="M0 40 Q0 0 40 0" fill="none" stroke="#9B6FC0" stroke-width="1"/><path d="M5 35 Q5 5 35 5" fill="none" stroke="#9B6FC0" stroke-width="0.5" opacity="0.5"/><circle cx="3" cy="37" r="2" fill="#9B6FC0" opacity="0.4"/></svg>
+    <svg class="corner-ornament bl" viewBox="0 0 40 40"><path d="M0 40 Q0 0 40 0" fill="none" stroke="#9B6FC0" stroke-width="1"/><path d="M5 35 Q5 5 35 5" fill="none" stroke="#9B6FC0" stroke-width="0.5" opacity="0.5"/><circle cx="3" cy="37" r="2" fill="#9B6FC0" opacity="0.4"/></svg>
+    <svg class="corner-ornament br" viewBox="0 0 40 40"><path d="M0 40 Q0 0 40 0" fill="none" stroke="#9B6FC0" stroke-width="1"/><path d="M5 35 Q5 5 35 5" fill="none" stroke="#9B6FC0" stroke-width="0.5" opacity="0.5"/><circle cx="3" cy="37" r="2" fill="#9B6FC0" opacity="0.4"/></svg>
+
+    <!-- SCREEN 1 -->
+    <div class="screen active" id="screen-question">
+      <div class="main-heart">
+        <svg viewBox="0 0 64 64"><path d="M32 56 C32 56 6 38 6 22 C6 12 14 4 24 4 C28.5 4 32 7 32 7 C32 7 35.5 4 40 4 C50 4 58 12 58 22 C58 38 32 56 32 56Z" fill="#9B6FC0"/><path d="M32 56 C32 56 6 38 6 22 C6 12 14 4 24 4 C28.5 4 32 7 32 7 C32 7 35.5 4 40 4 C50 4 58 12 58 22 C58 38 32 56 32 56Z" fill="url(#heartGrad)"/><defs><linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#C9A6E8" stop-opacity="0.5"/><stop offset="100%" stop-color="#8B2252" stop-opacity="0.3"/></linearGradient></defs></svg>
+      </div>
+      <div class="question-text">Est-ce que tu veux être<br>ma Valentine ?</div>
+      <div class="question-sub">t'façon t'as pas le choix <span class="demon-smiley">😈</span></div>
+      <div class="buttons-area" id="buttonsArea">
+        <div class="btn-oui-wrapper">
+          <button class="btn btn-oui" id="btnOui" onclick="onClickOui()">
+            <span class="btn-heart"><svg viewBox="0 0 16 16"><path d="M8 14s-6.5-4.5-6.5-8.5C1.5 3 3.5 1 5.5 1 6.8 1 8 2 8 2s1.2-1 2.5-1c2 0 4 2 4 4.5C14.5 9.5 8 14 8 14z"/></svg></span>
+            Oui
+          </button>
+        </div>
+        <button class="btn btn-non" id="btnNon">Non</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: Loading -->
+    <div class="screen" id="screen-loading">
+      <div class="loading-screen">
+        <div class="heart-loader">
+          <div class="heart-ring"></div>
+          <svg viewBox="0 0 80 80"><path class="heart-fill" d="M40 65 C40 65 12 47 12 28 C12 18 20 10 30 10 C35 10 40 14 40 14 C40 14 45 10 50 10 C60 10 68 18 68 28 C68 47 40 65 40 65Z"/></svg>
+        </div>
+        <div class="loading-text" id="loadingText">Analyse des sentiments<span class="loading-dots"></span></div>
+        <div class="loading-sub" id="loadingSub">Un instant de patience...</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: Quiz -->
+    <div class="screen" id="screen-quiz">
+      <div class="quiz-screen"><div id="quizContent"></div></div>
+    </div>
+
+    <!-- SCREEN 4: Result -->
+    <div class="screen" id="screen-result">
+      <div class="result-screen">
+        <div class="sparkles" id="sparkles"></div>
+        <div class="result-hearts">
+          <svg viewBox="0 0 28 28"><path d="M14 26s-12-8-12-16C2 5 6 1 10 1c2.4 0 4 2 4 2s1.6-2 4-2c4 0 8 4 8 9C26 18 14 26 14 26z"/></svg>
+          <svg viewBox="0 0 28 28"><path d="M14 26s-12-8-12-16C2 5 6 1 10 1c2.4 0 4 2 4 2s1.6-2 4-2c4 0 8 4 8 9C26 18 14 26 14 26z"/></svg>
+          <svg viewBox="0 0 28 28"><path d="M14 26s-12-8-12-16C2 5 6 1 10 1c2.4 0 4 2 4 2s1.6-2 4-2c4 0 8 4 8 9C26 18 14 26 14 26z"/></svg>
+          <svg viewBox="0 0 28 28"><path d="M14 26s-12-8-12-16C2 5 6 1 10 1c2.4 0 4 2 4 2s1.6-2 4-2c4 0 8 4 8 9C26 18 14 26 14 26z"/></svg>
+          <svg viewBox="0 0 28 28"><path d="M14 26s-12-8-12-16C2 5 6 1 10 1c2.4 0 4 2 4 2s1.6-2 4-2c4 0 8 4 8 9C26 18 14 26 14 26z"/></svg>
+        </div>
+        <div class="result-text" id="resultText"></div>
+        <div class="result-highlight" id="resultHighlight"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Falling items: petals, monkeys, bananas
+  const fallingContainer = document.getElementById('falling-container');
+  function createFallingItem() {
+    const rand = Math.random();
+    const el = document.createElement('div');
+    el.style.position = 'fixed';
+    el.style.left = Math.random() * 100 + '%';
+    el.style.opacity = '0';
+    el.style.pointerEvents = 'none';
+    el.style.zIndex = '1';
+    el.style.animation = `itemFall ${6 + Math.random() * 8}s linear ${Math.random() * 5}s infinite`;
+
+    if (rand < 0.55) {
+      // Petal
+      el.style.width = (8 + Math.random() * 10) + 'px';
+      el.style.height = (10 + Math.random() * 12) + 'px';
+      el.style.borderRadius = '50% 0 50% 50%';
+      el.style.background = ['#E8A0B4','#F5D5DE','#C9A6E8','#E8D5F5'][Math.floor(Math.random()*4)];
+    } else if (rand < 0.78) {
+      // Monkey
+      el.textContent = '🐒';
+      el.style.fontSize = (28 + Math.random() * 18) + 'px';
+      el.style.lineHeight = '1';
+    } else {
+      // Banana
+      el.textContent = '🍌';
+      el.style.fontSize = (26 + Math.random() * 16) + 'px';
+      el.style.lineHeight = '1';
+    }
+
+    fallingContainer.appendChild(el);
+    setTimeout(() => el.remove(), 16000);
+  }
+  setInterval(createFallingItem, 600);
+  for (let i = 0; i < 10; i++) setTimeout(createFallingItem, i * 250);
+
+  // Fleeing "Non" button
+  const btnNon = document.getElementById('btnNon');
+  const frame = document.getElementById('mainFrame');
+  let fleeCount = 0;
+  function fleeButton() {
+    fleeCount++;
+    const fr = frame.getBoundingClientRect();
+    const btnW = 120, btnH = 50, pad = 40;
+    const maxX = fr.width - btnW - pad;
+    const maxY = fr.height - btnH - pad;
+    let nx = pad + Math.random() * (maxX - pad);
+    let ny = pad + Math.random() * (maxY - pad);
+    nx = Math.max(pad, Math.min(nx, maxX));
+    ny = Math.max(pad, Math.min(ny, maxY));
+    const cx = fr.width / 2, cy = fr.height / 2;
+    if (Math.abs(nx - cx) < 100 && Math.abs(ny - cy) < 60) nx = nx < cx ? pad : maxX;
+    btnNon.style.position = 'absolute'; btnNon.style.left = nx + 'px'; btnNon.style.top = ny + 'px';
+    btnNon.style.zIndex = '10'; btnNon.style.transition = 'all 0.12s ease-out';
+    if (fleeCount > 3) { btnNon.style.transform = 'scale(' + Math.max(0.55, 1 - fleeCount * 0.06) + ')'; btnNon.style.opacity = Math.max(0.35, 1 - fleeCount * 0.1); }
+  }
+  btnNon.addEventListener('mouseenter', fleeButton);
+  btnNon.addEventListener('touchstart', e => { e.preventDefault(); fleeButton(); }, { passive: false });
+  btnNon.addEventListener('click', e => { e.preventDefault(); fleeButton(); });
+
+  function onClickOui() { showScreen('screen-loading'); runLoading(); }
+  function showScreen(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+
+  const loadingSteps = [
+    { text: "Analyse des sentiments", sub: "Un instant de patience...", progress: 15 },
+    { text: "Calcul de la compatibilité", sub: "Les étoiles s'alignent...", progress: 35 },
+    { text: "Consultation de Cupidon", sub: "Il vérifie ses flèches...", progress: 55 },
+    { text: "Synchronisation des battements", sub: "Deux coeurs, un même rythme...", progress: 75 },
+    { text: "Résultat presque prêt", sub: "C'est prometteur...", progress: 95 },
+  ];
+  function runLoading() {
+    const t = document.getElementById('loadingText'), s = document.getElementById('loadingSub'), p = document.getElementById('progressFill');
+    let i = 0;
+    const iv = setInterval(() => {
+      if (i < loadingSteps.length) { const st = loadingSteps[i]; t.innerHTML = st.text + '<span class="loading-dots"></span>'; s.textContent = st.sub; p.style.width = st.progress + '%'; i++; }
+      else { clearInterval(iv); p.style.width = '100%'; setTimeout(() => { showScreen('screen-quiz'); renderQuestion(); }, 600); }
+    }, 1200);
+  }
+
+  function renderQuestion() {
+    document.getElementById('quizContent').innerHTML = `
+      <div class="quiz-question">
+        <div class="quiz-q-text">Alors <span class="baby-key">baby key</span>, dis-moi tout...<br>qu'est-ce qui te ferait plaisir à manger ce soir ?</div>
+        <div class="quiz-choices">
+          <div class="quiz-choice" onclick="selectChoice(this,0)"><div class="choice-icon"><svg viewBox="0 0 12 12"><path d="M6 11s-5-3.5-5-7C1 2 2.5 0.5 4 0.5 5 0.5 6 1.5 6 1.5S7 0.5 8 0.5C9.5 0.5 11 2 11 4 11 7.5 6 11 6 11z"/></svg></div><span>Des sushis (supplément salive de boh)</span></div>
+          <div class="quiz-choice" onclick="selectChoice(this,1)"><div class="choice-icon"><svg viewBox="0 0 12 12"><path d="M6 11s-5-3.5-5-7C1 2 2.5 0.5 4 0.5 5 0.5 6 1.5 6 1.5S7 0.5 8 0.5C9.5 0.5 11 2 11 4 11 7.5 6 11 6 11z"/></svg></div><span>Des pizzas (ton plat préféré)</span></div>
+          <div class="quiz-choice" onclick="selectChoice(this,2)"><div class="choice-icon"><svg viewBox="0 0 12 12"><path d="M6 11s-5-3.5-5-7C1 2 2.5 0.5 4 0.5 5 0.5 6 1.5 6 1.5S7 0.5 8 0.5C9.5 0.5 11 2 11 4 11 7.5 6 11 6 11z"/></svg></div><span>Si t'as un resto boosté en tête, let's go mamii</span></div>
+        </div>
+      </div>`;
+  }
+
+  function selectChoice(el, index) {
+    document.querySelectorAll('.quiz-choice').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    setTimeout(() => showResult(index), 800);
+  }
+
+  function showResult(i) {
+    showScreen('screen-result'); createSparkles();
+    const choices = ["des sushis", "des pizzas (lol)", "un resto boosté"];
+    document.getElementById('resultText').innerHTML = 'Allez c\'est validé, ' + choices[i] + ' ce soir !';
+    document.getElementById('resultHighlight').innerHTML = 'Et après, sous <span class="beymood">beymood</span>, on ira faire les aventuriers sur <span class="paris">Paris</span> ✦';
+  }
+
+  function createSparkles() {
+    const c = document.getElementById('sparkles');
+    for (let i = 0; i < 20; i++) { const s = document.createElement('div'); s.className = 'sparkle'; s.style.left = Math.random() * 100 + '%'; s.style.top = Math.random() * 100 + '%'; s.style.animationDelay = Math.random() * 3 + 's'; s.style.animationDuration = (1.5 + Math.random() * 2) + 's'; s.style.background = ['#C9A96E','#9B6FC0','#C4577A','#C9A6E8'][Math.floor(Math.random() * 4)]; c.appendChild(s); }
+  }
+</script>
+</body>
+</html>
